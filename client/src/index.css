@@ -2,41 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Day pond */
 :root {
-  --background: hsl(240, 10%, 3.9%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(240, 3.7%, 15.9%);
-  --muted-foreground: hsl(240, 5%, 64.9%);
-  --popover: hsl(240, 10%, 3.9%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(240, 10%, 3.9%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(240, 3.7%, 15.9%);
-  --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(270, 91%, 65%);
-  --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(240, 3.7%, 15.9%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(240, 3.7%, 15.9%);
-  --accent-foreground: hsl(0, 0%, 98%);
-  --destructive: hsl(0, 62.8%, 30.6%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
-  --radius: 0.5rem;
-  
-  /* Custom pastel colors */
-  --accent-purple: hsl(270, 91%, 65%);
-  --accent-cyan: hsl(188, 94%, 43%);
-  --accent-emerald: hsl(160, 84%, 39%);
-  --accent-amber: hsl(43, 96%, 56%);
-  --accent-pink: hsl(330, 81%, 60%);
-  --accent-red: hsl(0, 72%, 51%);
-  --accent-mint: hsl(152, 76%, 64%);
-  --accent-lavender: hsl(282, 85%, 80%);
-  --accent-peach: hsl(25, 95%, 68%);
-  --accent-coral: hsl(16, 85%, 60%);
-  --accent-yellow: hsl(54, 91%, 69%);
-  --accent-sky: hsl(200, 98%, 70%);
+  --background: #e4f0f3;
+  --foreground: #22396a;
+  --muted: #d3e5ea;
+  --muted-foreground: #48618a;
+  --popover: #ffffff;
+  --popover-foreground: #22396a;
+  --card: #f8fcfd;
+  --card-foreground: #22396a;
+  --border: #b9d3dc;
+  --input: #7f9fb4;
+  --primary: #2c4a86;
+  --primary-foreground: #ffffff;
+  --secondary: #d3e5ea;
+  --secondary-foreground: #22396a;
+  --accent: #d3e5ea;
+  --accent-foreground: #22396a;
+  --destructive: #a83a22;
+  --destructive-foreground: #ffffff;
+  --ring: #2c4a86;
+  --radius: 0.75rem;
+  --koi: #f0785a;
+  --sky: #4a93ad;
+  --glass: #f4f2ffe0;
+  --glass-ink: #2c4a86;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+/* Night pond */
+.dark {
+  color-scheme: dark;
+  --background: #0c2341;
+  --foreground: #eaf1f8;
+  --muted: #16365a;
+  --muted-foreground: #abc2d8;
+  --popover: #16365a;
+  --popover-foreground: #eaf1f8;
+  --card: #122e50;
+  --card-foreground: #eaf1f8;
+  --border: #2a4d75;
+  --input: #5b7fa6;
+  --primary: #f4f2ff;
+  --primary-foreground: #16365a;
+  --secondary: #16365a;
+  --secondary-foreground: #eaf1f8;
+  --accent: #1c4169;
+  --accent-foreground: #eaf1f8;
+  --destructive: #ffb09c;
+  --destructive-foreground: #16203a;
+  --ring: #f4f2ff;
+  --glass: #16365ae6;
+  --glass-ink: #ffffff;
 }
 
 @layer base {
@@ -44,205 +62,220 @@
     @apply border-border;
   }
 
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
-    background: hsl(10, 10%, 2%);
-    overflow-x: hidden;
-  }
-
   html {
     scroll-behavior: smooth;
   }
+
+  body {
+    @apply antialiased bg-background text-foreground;
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.6s, color 0.6s;
+  }
+
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
-@layer utilities {
-  .gradient-text {
-    background: linear-gradient(45deg, hsl(270, 91%, 65%), hsl(188, 94%, 43%), hsl(160, 84%, 39%), hsl(43, 96%, 56%));
-    background-size: 400% 400%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 3s ease infinite;
+@layer components {
+  .page-section {
+    @apply mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24;
   }
 
-  @keyframes gradient-shift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+  .section-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
+  .text-link {
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
-  @keyframes pulse-glow {
-    0% { box-shadow: 0 0 20px hsla(270, 91%, 65%, 0.3); }
-    100% { box-shadow: 0 0 40px hsla(270, 91%, 65%, 0.6); }
+  .field {
+    @apply w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground;
   }
 
-  @keyframes matrix {
-    0% { transform: translateY(-100vh); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(100vh); opacity: 0; }
+  .glass {
+    background: var(--glass);
+    color: var(--glass-ink);
+    transition: background-color 0.2s, color 0.2s;
   }
 
-  @keyframes particle {
-    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translate(100px, -100px) rotate(360deg); opacity: 0; }
+  .glass-button {
+    @apply grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full;
   }
 
-  @keyframes wave {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(1.5); }
+  .glass-button:hover {
+    background: #fff;
+    color: #2c4a86;
   }
 
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.2); }
+  .glass-button[aria-pressed="true"] {
+    background: var(--glass-ink);
+    color: #fff;
   }
 
-  .matrix-rain {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
+  .dark .glass-button[aria-pressed="true"] {
+    color: #16365a;
   }
+}
 
-  .matrix-char {
-    position: absolute;
-    color: hsla(270, 91%, 65%, 0.4);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    animation: matrix 10s linear infinite;
+/* The pond: classes live, night, still and nowords are set by public/pond/main.js or hero-section.tsx */
+.pond {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--sky);
+  color: #fff;
+}
+#pond-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  background-size: cover;
+  background-position: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pond.live #pond-canvas {
+    cursor: none;
   }
-
-  .particle-system {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
+}
+/* The heading is painted into the water; this copy is for screen readers and for browsers without WebGL2. */
+#pond-words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+#pond-title {
+  font-weight: 400;
+  font-size: clamp(52px, 7.6vw, 132px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+#pond-title span {
+  display: block;
+  font-size: 0.46em;
+  letter-spacing: 0;
+  margin-bottom: 0.16em;
+}
+#pond-intro {
+  text-wrap: balance;
+  font-size: clamp(19px, 1.7vw, 27px);
+  line-height: 1.4;
+  max-width: 34em;
+  padding: 0 24px;
+  margin-top: 0.8em;
+}
+.pond.live #pond-title,
+.pond.live #pond-intro {
+  color: transparent;
+}
+.pond.nowords #pond-words {
+  opacity: 0;
+  visibility: hidden;
+}
+.pond.still #pond-words {
+  text-shadow: 0 2px 18px #1d4468b3, 0 1px 4px #1d446880;
+}
+#pond-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(30px, env(safe-area-inset-bottom));
+  padding: 0 210px;
+  text-align: center;
+  font-size: 17px;
+  pointer-events: none;
+  text-shadow: 0 1px 10px #1d4468d9, 0 0 3px #1d4468b3;
+  transition: opacity 0.8s;
+}
+#pond-hint.gone {
+  opacity: 0;
+}
+#pond-tools {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+}
+#pond-tools[hidden] {
+  display: none;
+}
+#pond-tools svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+#pond-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--sky);
+  display: grid;
+  place-items: center;
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 1.1s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 1.1s;
+}
+#pond-pct {
+  font-size: clamp(64px, 12vw, 180px);
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: opacity 0.35s;
+}
+#pond-pct::after {
+  content: "%";
+  font-size: 0.4em;
+  margin-left: 0.08em;
+}
+#pond-loader.done {
+  clip-path: circle(0 at 50% 50%);
+  visibility: hidden;
+  pointer-events: none;
+}
+#pond-loader.done #pond-pct {
+  opacity: 0;
+}
+@media (max-width: 720px) {
+  #pond-hint {
+    bottom: 84px;
+    padding: 0 24px;
   }
-
-  .particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: linear-gradient(45deg, hsl(270, 91%, 65%), hsl(188, 94%, 43%));
-    border-radius: 50%;
-    animation: particle 8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #pond-loader {
+    transition: opacity 0.3s, visibility 0s 0.3s;
   }
-
-  .floating-shape {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(1px);
-    animation: float 3s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .wave-bg {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 200px;
-    background: linear-gradient(45deg, hsla(270, 91%, 65%, 0.1), hsla(188, 94%, 43%, 0.1));
-    animation: wave 6s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .starfield {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: hsl(270, 91%, 65%);
-    border-radius: 50%;
-    animation: twinkle 3s ease-in-out infinite;
-  }
-
-  .neural-network {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .neural-line {
-    position: absolute;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, hsla(270, 91%, 65%, 0.3), transparent);
-    animation: pulse-glow 2s ease-in-out infinite alternate;
-  }
-
-  .skill-bar {
-    transition: width 1s ease-in-out;
-  }
-
-  .project-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px hsla(270, 91%, 65%, 0.2);
-  }
-
-  .mobile-menu {
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-  }
-
-  .mobile-menu.open {
-    transform: translateX(0);
-  }
-
-  .hamburger {
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-  }
-
-  .hamburger span {
-    width: 25px;
-    height: 3px;
-    background: hsl(0, 0%, 98%);
-    margin: 3px 0;
-    transition: 0.3s;
-  }
-
-  .hamburger.open span:nth-child(1) {
-    transform: rotate(-45deg) translate(-5px, 6px);
-  }
-
-  .hamburger.open span:nth-child(2) {
+  #pond-loader.done {
+    clip-path: none;
     opacity: 0;
-  }
-
-  .hamburger.open span:nth-child(3) {
-    transform: rotate(45deg) translate(-5px, -6px);
   }
 }

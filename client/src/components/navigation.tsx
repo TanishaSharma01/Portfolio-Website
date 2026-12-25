@@ -1,102 +1,81 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 
-export default function Navigation() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export default function Navigation({ night, onNightChange }: { night: boolean; onNightChange: (on: boolean) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sections = document.querySelectorAll('section[id]');
-    
-    const highlightActiveSection = () => {
-      let current = '';
-      sections.forEach((section) => {
-        const sectionTop = section.getBoundingClientRect().top;
-        if (sectionTop <= 200) {
-          current = section.getAttribute('id') || '';
-        }
-      });
+    const highlight = () => {
+      let current = 'home';
+      for (const { id } of navItems) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 200) current = id;
+      }
+      // The last section can be too short to reach the top of the window.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
       setActiveSection(current);
     };
-
-    window.addEventListener('scroll', highlightActiveSection);
-    highlightActiveSection();
-
-    return () => window.removeEventListener('scroll', highlightActiveSection);
+    window.addEventListener('scroll', highlight, { passive: true });
+    highlight();
+    return () => window.removeEventListener('scroll', highlight);
   }, []);
 
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'contact', label: 'Contact' },
-  ];
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsMobileMenuOpen(false);
-  };
+  const links = navItems.map((item) => (
+    <a
+      key={item.id}
+      href={`#${item.id}`}
+      onClick={() => setMenuOpen(false)}
+      aria-current={activeSection === item.id ? 'true' : undefined}
+      className={`rounded-full px-4 py-2 underline-offset-8 hover:underline ${
+        activeSection === item.id ? 'underline decoration-[var(--koi)] decoration-2' : ''
+      }`}
+    >
+      {item.label}
+    </a>
+  ));
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-slate-700">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
-            <div className="text-2xl font-bold gradient-text">
-              &lt;TS/&gt;
-            </div>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`hover:text-purple-400 transition-colors duration-300 font-medium ${
-                    activeSection === item.id ? 'text-purple-400' : 'text-slate-300'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-slate-300 hover:text-purple-400 transition-colors duration-300"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </div>
-      
-      {/* Mobile Navigation */}
-      <div className={`mobile-menu fixed top-16 left-0 right-0 bg-black/95 backdrop-blur-md border-b border-slate-700 md:hidden ${isMobileMenuOpen ? 'open' : ''}`}>
-        <div className="px-2 pt-2 pb-3 space-y-1">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={`block w-full text-left px-3 py-2 text-base font-medium hover:text-purple-400 transition-colors duration-300 ${
-                activeSection === item.id ? 'text-purple-400' : 'text-slate-300'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </nav>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-end gap-2 p-4 text-base md:justify-center">
+      <nav aria-label="Main" className="glass pointer-events-auto hidden h-11 items-center rounded-full px-2 md:flex">
+        {links}
+      </nav>
+      <button
+        type="button"
+        onClick={() => onNightChange(!night)}
+        aria-pressed={night}
+        aria-label="Night pond"
+        title="Night pond"
+        className="glass glass-button pointer-events-auto"
+      >
+        {night ? <Sun size={20} /> : <Moon size={20} />}
+      </button>
+      <button
+        type="button"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-expanded={menuOpen}
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        className="glass glass-button pointer-events-auto md:hidden"
+      >
+        {menuOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
+      {menuOpen && (
+        <nav
+          aria-label="Main"
+          className="pointer-events-auto absolute right-4 top-[4.25rem] flex w-52 flex-col rounded-2xl border bg-popover p-2 text-lg text-popover-foreground shadow-lg md:hidden"
+        >
+          {links}
+        </nav>
+      )}
+    </header>
   );
 }

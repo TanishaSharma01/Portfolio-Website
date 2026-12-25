@@ -1,41 +1,34 @@
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navigation from '../components/navigation';
-import AnimatedBackground from '../components/animated-background';
 import HeroSection from '../components/hero-section';
 import AboutSection from '../components/about-section';
 import SkillsSection from '../components/skills-section';
 import ProjectsSection from '../components/projects-section';
 import ExperienceSection from '../components/experience-section';
 import ContactSection from '../components/contact-section';
-import { Heart, Coffee } from 'lucide-react';
 
 export default function Home() {
+  const [night, setNight] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', night);
+  }, [night]);
+
   return (
-    <div className="bg-slate-900 text-slate-100 font-sans overflow-x-hidden">
-      <AnimatedBackground />
-      <Navigation />
-      
-      <main className="relative z-10">
-        <HeroSection />
+    <MotionConfig reducedMotion="user">
+      <Navigation night={night} onNightChange={setNight} />
+      <main>
+        <HeroSection night={night} />
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
         <ExperienceSection />
         <ContactSection />
       </main>
-      
-      {/* Footer */}
-      <footer className="py-8 border-t border-slate-700 bg-slate-800/30 relative z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-slate-400 flex items-center justify-center">
-              &copy; 2025 Tanisha Sharma. Made with 
-              <Heart className="text-red-400 mx-1 h-4 w-4" />
-              and lots of 
-              <Coffee className="text-amber-400 mx-1 h-4 w-4" />
-            </p>
-          </div>
-        </div>
+      <footer className="border-t px-5 py-8 text-center text-base text-muted-foreground">
+        &copy; {new Date().getFullYear()} Tanisha Sharma. Made with love and lots of chai.
       </footer>
-    </div>
+    </MotionConfig>
   );
 }
